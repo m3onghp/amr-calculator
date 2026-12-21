@@ -1,0 +1,10 @@
+{
+  "name": "amr-quote-calculator",
+  "version": "1.0.0",
+  "description": "Quote calculator for AMR meter, gateway and SIM network packages.",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/calculator.test.js",
+    "start": "python3 -m http.server 8000"
+  }
+}

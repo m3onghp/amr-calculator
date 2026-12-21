@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AMR quote calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>AMR quote calculator</h1>
+      <p class="muted">Fill in the amber fields. Prices come from <code>rates.js</code>.</p>
+    </header>
+
+    <form id="inputs" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend>1. Number of meters (shoplots / units)</legend>
+        <label>Direct meters <input id="directMeters" type="number" min="0" step="1" value="100"></label>
+        <label>CT-operated meters <input id="ctMeters" type="number" min="0" step="1" value="0"></label>
+        <p class="total">Total meters <strong id="totalMeters">0</strong></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Floors (gateways required)</legend>
+        <label>Number of gateways <input id="gateways" type="number" min="0" step="1" value="100"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Number of SIM networks</legend>
+        <label>Single network <input id="simSingle" type="number" min="0" step="1" value="0"></label>
+        <label>Multi network <input id="simMulti" type="number" min="0" step="1" value="100"></label>
+        <p class="total">Total SIM networks <strong id="totalSims">0</strong></p>
+        <p id="simCheck" class="check" role="status"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Site-level charges (RM)</legend>
+        <label>Cloud setup + existing site T&amp;C <input id="cloudAndTc" type="number" min="0" step="1" value="4000"></label>
+        <label>Additional deployment allowance <input id="allowance" type="number" min="0" step="1" value="8"></label>
+      </fieldset>
+    </form>
+
+    <section class="summary" aria-live="polite">
+      <h2>Summary</h2>
+      <div class="headline">
+        <div>
+          <p class="muted">Year 1 estimated selling price</p>
+          <p class="big" id="year1Total"></p>
+          <p class="muted" id="year1Note"></p>
+        </div>
+        <div>
+          <p class="muted">Year 2 onwards, annual recurring</p>
+          <p class="big" id="year2Total"></p>
+          <p class="muted" id="year2Note"></p>
+        </div>
+      </div>
+      <div class="rows">
+        <p class="row"><span>Hardware and setup</span><span id="hardwareTotal"></span></p>
+        <p class="note" id="hardwareNote"></p>
+        <p class="row"><span>Site-level charges</span><span id="siteTotal"></span></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Year 1 breakdown</h2>
+      <div class="table-wrap"><table id="year1Table"></table></div>
+    </section>
+
+    <section>
+      <h2>Year 2 onwards breakdown</h2>
+      <div class="table-wrap"><table id="year2Table"></table></div>
+    </section>
+
+    <p class="disclaimer"><strong>Disclaimer:</strong> All prices and amounts stated in this calculator are estimates for budgeting and reference purposes only. Actual costs may vary depending on site conditions, existing infrastructure and system configuration, the need for replacement or additional equipment, installation requirements, and any changes to the project scope. Final pricing is subject to site assessment and technical evaluation.</p>
+  </main>
+
+  <script src="rates.js"></script>
+  <script src="calculator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
